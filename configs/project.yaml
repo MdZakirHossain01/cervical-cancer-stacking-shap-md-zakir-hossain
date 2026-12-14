@@ -1,0 +1,39 @@
+project_owner: "Md Zakir Hossain"
+github_username: "MdZakirHossain01"
+github_repository: "cervical-cancer-stacking-shap-md-zakir-hossain"
+dataset:
+  name: "Cervical Cancer Risk Classification"
+  # Reference [19] of the paper.
+  source_url: "https://www.kaggle.com/datasets/loveall/cervical-cancer-risk-classification"
+  # Anonymous download of the same bytes (identical SHA-256, checked 2026-12-14).
+  download_url: "https://archive.ics.uci.edu/static/public/383/cervical+cancer+risk+factors.zip"
+  path: "data/raw/risk_factors_cervical_cancer.csv"
+  sha256: "8df193ad5c9ff4288fb4c401eef70dcd2cbda404ce7f82ac74c68cfc960ab063"
+  target: "Biopsy"
+  # Values stated in the paper. Differences are reported, never forced.
+  expected_rows: 668
+  expected_feature_count: 35
+evaluation:
+  test_size: 0.20
+  cv_folds: 5
+  random_seed: 42
+  positive_label: 1
+  threshold: 0.5
+  repeated_cv_repeats: 10
+  bootstrap_resamples: 2000
+feature_selection:
+  method: "RFE"
+  estimator: "random_forest"
+  n_estimators: 300
+  n_features_to_select: 10
+imbalance:
+  method: "SMOTE"
+  k_neighbors: 5
+encoding:
+  mode: "label"  # "label" (paper) or "onehot"
+interpretability:
+  background_size: 100
+compute:
+  jobs: 6  # worker processes; results do not depend on this
+output:
+  dpi: 300
